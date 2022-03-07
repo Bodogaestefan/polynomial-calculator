@@ -1,21 +1,21 @@
 package model;
 
 public class Monome {
-    int coef;
+    double coef;
     int pow;
     char sign;
 
-    public Monome(int coef, int pow, char sign) {
+    public Monome(double coef, int pow, char sign) {
         this.coef = coef;
         this.pow = pow;
         this.sign = sign;
     }
 
-    public int getCoef() {
+    public double getCoef() {
         return coef;
     }
 
-    public void setCoef(int coef) {
+    public void setCoef(double coef) {
         this.coef = coef;
     }
 

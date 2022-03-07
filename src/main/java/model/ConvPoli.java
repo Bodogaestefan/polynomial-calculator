@@ -6,51 +6,79 @@ import java.util.regex.Pattern;
 
 public class ConvPoli {
 
-        public static boolean isInt(String s) {
-            try
-            {
-                Integer.parseInt(s);
-                return true;
-            } catch (NumberFormatException ex)
-            {
-                return false;
-            }
-
+    public static boolean isDouble(String s) {
+        try
+        {
+            Double.parseDouble(s);
+            return true;
+        } catch (NumberFormatException ex)
+        {
+            return false;
         }
 
+    }
         public static Monome splitMonome(String mon) {
             Monome monome = new Monome(0,0,'-');
-            int coef = 0;
-
+            double coef = 0;
+            int pow = 0;
             int i = 0;
+            int sign=-1;
             if(mon.charAt(i) != '-'){
-                monome.setSign('+');
+                sign = 1;
                 if(mon.charAt(i) == '+')
                     i++;
             }
             else{
                 i++;
             }
-            int j = i;
-            while(isInt(mon.substring(i,j+1))){
-                j++;
+            if(isDouble(mon+i)){
+                coef = Double.parseDouble(mon.substring(i,mon.length()));
             }
-            coef = Integer.parseInt(mon.substring(i,j));
-            System.out.println(coef);
+            else{
+                int j = i;
+                while(isDouble(mon.substring(i,j+1))){
+                    j++;
+                }
+                if(j>0 && isDouble(mon.substring(i,j)))
+                    coef = Double.parseDouble(mon.substring(i,j));
+                else if(mon.substring(i,i+1).equals("x"))
+                    coef = 1;
 
+                if(mon.length() > j+2 && mon.substring(j,j+2).equals("x^")){
+                    i = j+2;
+                    j = i;
+                    while(j<mon.length() && isDouble(mon.substring(i,j+1))){
+                        j++;
+                    }
+                    pow = Integer.parseInt(mon.substring(i,j));
+                }
+                else if(mon.length() >= j && mon.substring(j,j+1).equals("x")){
+                    pow = 1;
+                }
+            }
+
+
+            System.out.println(coef + " "+pow +" "+monome.getSign());
+            monome.setCoef(sign*coef);
+            monome.setPow(pow);
             return monome;
         }
        public static Polynome convertP(String exp) {
            Pattern pattern = Pattern.compile("([+-]?[^-+]+)");
            Matcher matcher = pattern.matcher(exp);
-
-           int x = 0;
-           while (matcher.find()) {
-               x = x + 1;
-               System.out.println("Group " + x + ": " + matcher.group(1));
-           }
            Monome[] monomes = new Monome[10];
-           Polynome polynome = new Polynome(monomes,0);
+           int x = 0;
+           Monome m;
+           int bigP = 0;
+           while (matcher.find()) {
+               m = splitMonome(matcher.group(1));
+               if(m.pow>bigP)
+                   bigP = m.pow;
+               monomes[x] = m;
+               x = x + 1;
+           }
+
+           Polynome polynome = new Polynome(monomes,bigP);
            return polynome;
        }
 
