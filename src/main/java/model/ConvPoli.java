@@ -1,6 +1,7 @@
 package model;
 
 import java.security.cert.PolicyNode;
+import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -66,7 +67,7 @@ public class ConvPoli {
        public static Polynome convertP(String exp) {
            Pattern pattern = Pattern.compile("([+-]?[^-+]+)");
            Matcher matcher = pattern.matcher(exp);
-           Monome[] monomes = new Monome[10];
+           ArrayList<Monome> monomes = new ArrayList<Monome>();
            int x = 0;
            Monome m;
            int bigP = 0;
@@ -74,11 +75,11 @@ public class ConvPoli {
                m = splitMonome(matcher.group(1));
                if(m.pow>bigP)
                    bigP = m.pow;
-               monomes[x] = m;
+               monomes.add(m);
                x = x + 1;
            }
 
-           Polynome polynome = new Polynome(monomes,bigP);
+           Polynome polynome = new Polynome(monomes);
            return polynome;
        }
 

@@ -1,27 +1,19 @@
 package model;
 
-public class Polynome {
-    Monome[] monomes;
-    int bigPower;
+import java.util.ArrayList;
 
-    public Polynome(Monome[] monomes, int bigPower) {
+public class Polynome {
+    ArrayList<Monome> monomes;
+
+    public Polynome(ArrayList<Monome> monomes) {
         this.monomes = monomes;
-        this.bigPower = bigPower;
     }
 
-    public Monome[] getMonomes() {
+    public ArrayList<Monome> getMonomes() {
         return monomes;
     }
 
-    public void setMonomes(Monome[] monomes) {
+    public void setMonomes(ArrayList<Monome> monomes) {
         this.monomes = monomes;
-    }
-
-    public int getBigPower() {
-        return bigPower;
-    }
-
-    public void setBigPower(int bigPower) {
-        this.bigPower = bigPower;
     }
 }
