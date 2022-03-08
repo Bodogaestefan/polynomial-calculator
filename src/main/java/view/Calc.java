@@ -23,6 +23,8 @@ public class Calc extends JFrame {
     private JButton bAdd;
     private JButton bExit;
 
+
+
     public Calc(){
         setContentPane(mainForm);
         setDefaultCloseOperation(HIDE_ON_CLOSE);
@@ -90,6 +92,23 @@ public class Calc extends JFrame {
                 polynome1 = ConvPoli.convertP(fP1.getText());
                 polynome2 = ConvPoli.convertP(fP2.getText());
                 r = Operations.sub(polynome1,polynome2);
+                fP1.setText(printP.printP(r));
+            }
+        });
+        bExit.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.exit(0);
+            }
+        });
+        bMulti.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Polynome polynome1;
+                Polynome polynome2;
+                Polynome r;
+                polynome1 = ConvPoli.convertP(fP1.getText());
+                r = Operations.shrink(polynome1);
                 fP1.setText(printP.printP(r));
             }
         });
