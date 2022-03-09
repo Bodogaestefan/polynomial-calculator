@@ -33,40 +33,6 @@ public class Calc extends JFrame {
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        class printP{
-            public static String printP(Polynome p){
-                ArrayList<Monome> m = p.getMonomes();
-                int i=0;
-                String result="";
-                while(i < m.size()){
-                    if(m.get(i).getPow()==0 && m.get(i).getCoef()!=0.0){  // 4
-                        if(result!="" && m.get(i).getCoef()>0) //...+4
-                            result = result+'+';
-                        result = result + m.get(i).getCoef();
-                    }
-                    else if(m.get(i).getPow() == 1 && m.get(i).getCoef()!=0.0){ //x
-                        if(result!="" && m.get(i).getCoef()>0) ///+2x
-                            result = result+'+';
-                        if(m.get(i).getCoef()==1.0)
-                            result = result +"x";
-                        else if(m.get(i).getCoef()==-1.0)
-                            result = result+"-x";
-                        else result = result + m.get(i).getCoef()+"x";
-                    }
-                    else if (m.get(i).getCoef()!=0.0){
-                        if (result != "" && m.get(i).getCoef()>0)
-                            result = result + '+';
-                        result = result + m.get(i).getCoef() + "x^" + m.get(i).getPow();
-                    }
-                    if(result.equals("") && i+1 >= m.size())
-                        result = "0";
-                    i++;
-                }
-                return result;
-            }
-        }
-
-
         bAdd.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -77,7 +43,7 @@ public class Calc extends JFrame {
                 polynome1 = ConvPoli.convertP(fP1.getText());
                 polynome2 = ConvPoli.convertP(fP2.getText());
                 r = Operations.add(polynome1,polynome2);
-                fP1.setText(printP.printP(r));
+                fP1.setText(Operations.printP(r));
 
 
             }
@@ -91,16 +57,42 @@ public class Calc extends JFrame {
                 polynome1 = ConvPoli.convertP(fP1.getText());
                 polynome2 = ConvPoli.convertP(fP2.getText());
                 r = Operations.sub(polynome1,polynome2);
-                fP1.setText(printP.printP(r));
+                fP1.setText(Operations.printP(r));
             }
         });
-        bExit.addActionListener(new ActionListener() {
+        bExit.addActionListener(new ActionListener() { //Integraton
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.exit(0);
+                Polynome polynome1;
+                Polynome r;
+                polynome1 = ConvPoli.convertP(fP1.getText());
+                r = Operations.Integrate(polynome1);
+                fP1.setText(Operations.printP(r));
             }
         });
         bMulti.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Polynome polynome1;
+                Polynome polynome2;
+                Polynome r;
+                polynome1 = ConvPoli.convertP(fP1.getText());
+                polynome2 = ConvPoli.convertP(fP2.getText());
+                r = Operations.Multiply(polynome1,polynome2);
+                fP1.setText(Operations.printP(r));
+            }
+        });
+        bMod.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Polynome polynome1;
+                Polynome r;
+                polynome1 = ConvPoli.convertP(fP1.getText());
+                r = Operations.Derivate(polynome1);
+                fP1.setText(Operations.printP(r));
+            }
+        });
+        bDivide.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
 

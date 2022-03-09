@@ -1,5 +1,8 @@
 package model;
 
+import view.Calc;
+
+import javax.swing.*;
 import java.security.cert.PolicyNode;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -33,7 +36,13 @@ public class ConvPoli {
                 i++;
             }
             if(isDouble(mon+i)){
-                coef = Double.parseDouble(mon.substring(i,mon.length()));
+                try {
+                    coef = Double.parseDouble(mon.substring(i,mon.length()));
+                }
+                catch(Exception e){
+
+                }
+
             }
             else{
                 int j = i;

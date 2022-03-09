@@ -1,12 +1,45 @@
 package model;
 
 import java.security.cert.PolicyNode;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Iterator;
+import java.sql.PreparedStatement;
+import java.util.*;
 
 public class Operations {
+
+    public static String printP(Polynome p){
+        ArrayList<Monome> m = p.getMonomes();
+        int i=0;
+        String result="";
+        while(i < m.size()){
+            if(m.get(i).getPow()==0 && m.get(i).getCoef()!=0.0){  // 4
+                if(result!="" && m.get(i).getCoef()>0) //...+4
+                    result = result+'+';
+                result = result + m.get(i).getCoef();
+            }
+            else if(m.get(i).getPow() == 1 && m.get(i).getCoef()!=0.0){ //x
+                if(result!="" && m.get(i).getCoef()>0) ///+2x
+                    result = result+'+';
+                if(m.get(i).getCoef()==1.0)
+                    result = result +"x";
+                else if(m.get(i).getCoef()==-1.0)
+                    result = result+"-x";
+                else result = result + m.get(i).getCoef()+"x";
+            }
+            else if (m.get(i).getCoef()!=0.0){
+                if (result != "" && m.get(i).getCoef()>0)
+                    result = result + '+';
+                if(m.get(i).getCoef()!=1 && m.get(i).getCoef()!=-1)
+                    result = result + m.get(i).getCoef();
+                else if(m.get(i).getCoef()==-1.0)
+                    result = result +"-";
+                result = result + "x^" + m.get(i).getPow();
+            }
+            if(result.equals(""))
+                result = "0";
+            i++;
+        }
+        return result;
+    }
 
        public static Polynome add(Polynome p1, Polynome p2){
             ArrayList<Monome> m1 = p1.getMonomes();
@@ -116,35 +149,93 @@ public class Operations {
         Polynome result=new Polynome(mr);
         return result;
     }
-
-    public static String printP(Polynome p){
-        ArrayList<Monome> m = p.getMonomes();
-        int i=0;
-        String result="";
-        while(i < m.size()){
-            if(m.get(i).getPow()==0 && m.get(i).getCoef()!=0.0){  // 4
-                if(result!="" && m.get(i).getCoef()>0) //...+4
-                    result = result+'+';
-                result = result + m.get(i).getCoef();
+    public static ArrayList<Monome> sortMonomes(ArrayList<Monome> m){
+        int i=0,j;
+        while(i<m.size()-1){
+            j = i+1;
+            while(j<m.size()) {
+                if(m.get(i).pow<m.get(j).pow){
+                    Collections.swap(m,i,j);
+                }
+                j++;
             }
-            else if(m.get(i).getPow() == 1 && m.get(i).getCoef()!=0.0){ //x
-                if(result!="" && m.get(i).getCoef()>0) ///+2x
-                    result = result+'+';
-                if(m.get(i).getCoef()==1.0)
-                    result = result +"x";
-                else if(m.get(i).getCoef()==-1.0)
-                    result = result+"-x";
-                else result = result + m.get(i).getCoef()+"x";
-            }
-            else if (m.get(i).getCoef()!=0.0){
-                if (result != "" && m.get(i).getCoef()>0)
-                    result = result + '+';
-                result = result + m.get(i).getCoef() + "x^" + m.get(i).getPow();
-            }
-            if(result.equals(""))
-                result = "0";
             i++;
         }
+
+        return m;
+    }
+
+    public static Polynome Compress(Polynome p){
+        ArrayList<Monome> m1 = p.getMonomes();
+        ArrayList<Monome> mr = new ArrayList<Monome>();
+        Monome m = new Monome(0,-1,'+');
+        m1 = sortMonomes(m1);
+
+        for(Monome mi1:m1){
+            if(m.getPow()!=mi1.getPow()){
+                    if(m.getPow()==-1){
+                        m.setPow(mi1.getPow());
+                        m.setCoef(mi1.getCoef());
+                    }
+                    else{
+                        mr.add(m);
+                        m = new Monome(mi1.getCoef(),mi1.getPow(),'+');
+                    }
+            }
+            else{
+                m.setCoef(m.getCoef()+mi1.getCoef());
+            }
+        }
+        mr.add(m);
+        Polynome result = new Polynome(mr);
+        return result;
+    }
+
+    public static Polynome Multiply(Polynome p1, Polynome p2){
+        ArrayList<Monome> m1 = p1.getMonomes();
+        ArrayList<Monome> m2 = p2.getMonomes();
+        ArrayList<Monome> mr = new ArrayList<Monome>();
+        Monome m = new Monome(0,0,'+');
+        int i=0,j=0;
+
+        for(Monome mi1 : m1){
+            for(Monome mi2:m2){
+                m = new Monome(0,0,'+');
+                m.pow = mi1.pow + mi2.pow;
+                m.coef = mi1.coef * mi2.coef;
+                mr.add(m);
+            }
+        }
+        Polynome result = new Polynome(mr);
+        return Compress(result);
+
+    }
+
+    public static Polynome Derivate(Polynome p1){
+        ArrayList<Monome> m1 = p1.getMonomes();
+        ArrayList<Monome> mr = new ArrayList<Monome>();
+        Monome m = new Monome(0,0,'+');
+        for(Monome mi1 : m1){
+            m = new Monome(0,0,'+');
+            m.coef = mi1.getCoef()*mi1.getPow();
+            m.pow = mi1.getPow()-1;
+            mr.add(m);
+        }
+        Polynome result = new Polynome(mr);
+        return result;
+    }
+
+    public static Polynome Integrate(Polynome p1){
+        ArrayList<Monome> m1 = p1.getMonomes();
+        ArrayList<Monome> mr = new ArrayList<Monome>();
+        Monome m = new Monome(0,0,'+');
+        for(Monome mi1 : m1){
+            m = new Monome(0,0,'+');
+            m.pow = mi1.getPow()+1;
+            m.coef = mi1.getCoef()/(mi1.getPow()+1);
+            mr.add(m);
+        }
+        Polynome result = new Polynome(mr);
         return result;
     }
 }
