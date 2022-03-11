@@ -35,12 +35,4 @@ public class Monome {
         this.sign = sign;
     }
 
-    public int compareTo(Monome comparestu) {
-        int compPower=((Monome)comparestu).getPow();
-        /* For Ascending order*/
-        return this.pow-pow;
-
-        /* For Descending order do like this */
-        //return compareage-this.studentage;
-    }
 }

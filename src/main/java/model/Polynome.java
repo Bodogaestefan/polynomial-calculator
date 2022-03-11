@@ -2,7 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
-public class Polynome {
+public class Polynome{
     ArrayList<Monome> monomes;
 
     public Polynome(ArrayList<Monome> monomes) {

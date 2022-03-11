@@ -11,7 +11,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class Calc extends JFrame {
+public class Calc extends JFrame{
     private JPanel mainForm;
     public JFormattedTextField fP1;
     private JFormattedTextField fP2;
@@ -25,13 +25,19 @@ public class Calc extends JFrame {
     private JButton bExit;
 
 
-
     public Calc(){
         setContentPane(mainForm);
         setDefaultCloseOperation(HIDE_ON_CLOSE);
-        setSize(500,500);
+        setSize(600,500);
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        bAdd.setPreferredSize(new Dimension(100,30));
+        bSubstract.setPreferredSize(new Dimension(100,30));
+        bMulti.setPreferredSize(new Dimension(100,30));
+        bMod.setPreferredSize(new Dimension(100,30));
+        bExit.setPreferredSize(new Dimension(100,30));
+        bDivide.setPreferredSize(new Dimension(100,30));
+
 
         bAdd.addActionListener(new ActionListener() {
             @Override
@@ -90,6 +96,18 @@ public class Calc extends JFrame {
                 polynome1 = ConvPoli.convertP(fP1.getText());
                 r = Operations.Derivate(polynome1);
                 fP1.setText(Operations.printP(r));
+            }
+        });
+        bDivide.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+            }
+        });
+        bDivide.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
             }
         });
         bDivide.addActionListener(new ActionListener() {
