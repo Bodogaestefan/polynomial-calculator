@@ -68,7 +68,7 @@ public class ConvPoli {
             }
 
 
-            System.out.println(coef + " "+pow +" "+monome.getSign());
+            System.out.println(coef + " "+pow);
             monome.setCoef(sign*coef);
             monome.setPow(pow);
             return monome;

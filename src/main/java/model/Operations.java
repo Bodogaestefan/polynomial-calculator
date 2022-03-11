@@ -238,6 +238,46 @@ public class Operations {
         Polynome result = new Polynome(mr);
         return result;
     }
+
+    public static Monome divideMon(Monome m1, Monome m2){
+        Monome m = new Monome(0,0,'+');
+        if(m2.coef!=0){
+            m.setCoef(m1.coef/m2.coef);
+        }
+        m.setPow(m1.pow-m2.pow);
+        return m;
+    }
+    public static ArrayList<Monome> multiplyMonomes(ArrayList<Monome> am, Monome m,int sign){
+        for (Monome m1:am){
+            m1.setCoef(sign*m1.getCoef()*m.getCoef());
+            m1.setPow(m1.getPow()+m.getPow());
+        }
+
+        return am;
+    }
+
+    public static Polynome Divide(Polynome p1, Polynome p2){
+        ArrayList<Monome> m1 = p1.getMonomes();
+        ArrayList<Monome> m2 = p2.getMonomes();
+        ArrayList<Monome> mr = new ArrayList<Monome>();
+        ArrayList<Monome> arest = new ArrayList<Monome>();
+        Monome rest = new Monome(0,0,'+');
+        Monome m = new Monome(0,0,'+');
+        m = divideMon(m1.get(0),m2.get(0));
+        mr.add(m);
+        arest = multiplyMonomes(m2,m,-1);
+        while(arest.get(0).pow>=m2.get(0).pow){
+            
+        }
+
+
+
+
+        Polynome result = new Polynome(mr);
+        return Compress(result);
+
+    }
+
 }
 
 
