@@ -1,7 +1,6 @@
 package view;
 
 import model.ConvPoli;
-import model.Monome;
 import model.Operations;
 import model.Polynome;
 
@@ -9,37 +8,33 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 public class Calc extends JFrame{
     private JPanel mainForm;
     public JFormattedTextField fP1;
-    private JFormattedTextField fP2;
+    public JFormattedTextField fP2;
     private JLabel lP1;
     private JLabel lP2;
     private JButton bMulti;
     private JButton bSubstract;
     private JButton bDivide;
-    private JButton bMod;
+    private JButton bDer;
     private JButton bAdd;
-    private JButton bExit;
-
+    private JButton bIntegrate;
 
     public Calc(){
         setContentPane(mainForm);
         setDefaultCloseOperation(HIDE_ON_CLOSE);
         setSize(600,500);
-        setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         bAdd.setPreferredSize(new Dimension(100,30));
         bSubstract.setPreferredSize(new Dimension(100,30));
         bMulti.setPreferredSize(new Dimension(100,30));
-        bMod.setPreferredSize(new Dimension(100,30));
-        bExit.setPreferredSize(new Dimension(100,30));
+        bDer.setPreferredSize(new Dimension(100,30));
+        bIntegrate.setPreferredSize(new Dimension(100,30));
         bDivide.setPreferredSize(new Dimension(100,30));
 
-
-        bAdd.addActionListener(new ActionListener() {
+     /*   bAdd.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
 
@@ -66,7 +61,7 @@ public class Calc extends JFrame{
                 fP1.setText(Operations.printP(r));
             }
         });
-        bExit.addActionListener(new ActionListener() { //Integraton
+        bIntegrate.addActionListener(new ActionListener() { //Integraton
             @Override
             public void actionPerformed(ActionEvent e) {
                 Polynome polynome1;
@@ -88,7 +83,7 @@ public class Calc extends JFrame{
                 fP1.setText(Operations.printP(r));
             }
         });
-        bMod.addActionListener(new ActionListener() {
+        bDer.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 Polynome polynome1;
@@ -103,6 +98,27 @@ public class Calc extends JFrame{
             public void actionPerformed(ActionEvent e) {
 
             }
-        });
+        });*/
     }
+
+    public void addAddListener(ActionListener e){
+        bAdd.addActionListener(e);
+    }
+    public void addSubistener(ActionListener e){
+        bSubstract.addActionListener(e);
+    }
+    public void addMulListener(ActionListener e){
+        bMulti.addActionListener(e);
+    }
+    public void addDivListener(ActionListener e){
+        bDivide.addActionListener(e);
+    }
+    public void addIntListener(ActionListener e){
+        bIntegrate.addActionListener(e);
+    }
+    public void addDerListener(ActionListener e){
+        bDer.addActionListener(e);
+    }
+
+
 }

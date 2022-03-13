@@ -65,7 +65,7 @@
           <text value="Substract"/>
         </properties>
       </component>
-      <component id="19e31" class="javax.swing.JButton" binding="bMod">
+      <component id="19e31" class="javax.swing.JButton" binding="bDer">
         <constraints>
           <grid row="4" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>
@@ -81,7 +81,7 @@
           <text value="Multiplicate"/>
         </properties>
       </component>
-      <component id="180ce" class="javax.swing.JButton" binding="bExit">
+      <component id="180ce" class="javax.swing.JButton" binding="bIntegrate">
         <constraints>
           <grid row="5" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
         </constraints>

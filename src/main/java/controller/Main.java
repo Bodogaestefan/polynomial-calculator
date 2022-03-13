@@ -9,5 +9,7 @@ public class Main {
 
     public static void main(String[] args) {
         Calc calc = new Calc();
+        Controller controller = new Controller(calc);
+        calc.setVisible(true);
     }
 }
