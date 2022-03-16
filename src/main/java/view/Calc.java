@@ -107,9 +107,7 @@ public class Calc extends JFrame{
     public void addSubistener(ActionListener e){
         bSubstract.addActionListener(e);
     }
-    public void addMulListener(ActionListener e){
-        bMulti.addActionListener(e);
-    }
+    public void addMulListener(ActionListener e){bMulti.addActionListener(e);}
     public void addDivListener(ActionListener e){
         bDivide.addActionListener(e);
     }
