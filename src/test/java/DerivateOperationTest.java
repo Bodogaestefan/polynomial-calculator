@@ -17,9 +17,9 @@ public class DerivateOperationTest {
     @Test
     public void integrationTest() {
         ArrayList<Monome> monomes = new ArrayList<Monome>();
-        monomes.add(new Monome(1,1,'-'));
-        monomes.add(new Monome(1,2,'-'));
-        monomes.add(new Monome(1,3,'-'));
+        monomes.add(new Monome(2,2,'-'));
+        monomes.add(new Monome(3,1,'-'));
+        monomes.add(new Monome(2,0,'-'));
         Polynome p1 = new Polynome(monomes);
         Polynome p3;
         p3 = Operations.Derivate(p1);

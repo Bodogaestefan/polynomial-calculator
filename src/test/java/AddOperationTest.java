@@ -11,12 +11,14 @@ import java.util.ArrayList;
 public class AddOperationTest {
     @Test
     public void additionTest() {
-        ArrayList<Monome> monomes = new ArrayList<Monome>();
-        monomes.add(new Monome(1,1,'-'));
-        monomes.add(new Monome(1,2,'-'));
-        monomes.add(new Monome(1,3,'-'));
-        Polynome p1 = new Polynome(monomes);
-        Polynome p2 = new Polynome(monomes);
+        ArrayList<Monome> monomes1 = new ArrayList<Monome>();
+        ArrayList<Monome> monomes2 = new ArrayList<Monome>();
+        monomes1.add(new Monome(2,2,'-'));
+        monomes1.add(new Monome(3,1,'-'));
+        monomes1.add(new Monome(2,0,'-'));
+        monomes2.add(new Monome(3,3,'-'));
+        Polynome p1 = new Polynome(monomes1);
+        Polynome p2 = new Polynome(monomes2);
         Polynome p3;
         p3 = Operations.add(p1,p2);
         System.out.println(Operations.printP(p3));
