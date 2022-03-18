@@ -1,5 +1,6 @@
 package model;
 
+import javax.swing.*;
 import java.security.cert.PolicyNode;
 import java.sql.PreparedStatement;
 import java.util.*;
@@ -91,7 +92,6 @@ public class Operations {
                j++;
                System.out.println(m.coef);
            }
-
             Polynome result=new Polynome(mr);
             return result;
         }
@@ -207,6 +207,7 @@ public class Operations {
             }
         }
         Polynome result = new Polynome(mr);
+        result.deleteZero();
         return Compress(result);
 
     }
@@ -260,21 +261,55 @@ public class Operations {
         ArrayList<Monome> m1 = p1.getMonomes();
         ArrayList<Monome> m2 = p2.getMonomes();
         ArrayList<Monome> mr = new ArrayList<Monome>();
-        ArrayList<Monome> arest = new ArrayList<Monome>();
-        Monome rest = new Monome(0,0,'+');
+        ArrayList<Monome> mq = new ArrayList<Monome>();
+        ArrayList<Monome> md = new ArrayList<Monome>();
+        ArrayList<Monome> m0;
+        Polynome r = new Polynome(m1);
+        Polynome d = new Polynome(m2);
+        Polynome q = new Polynome(mq);
+
+        Polynome t = new Polynome(md);
+        Polynome mul;
+        int pt;
+        double ct;
+      //  Monome rest = new Monome(0,0,'+');
         Monome m = new Monome(0,0,'+');
-        m = divideMon(m1.get(0),m2.get(0));
+       // m = divideMon(m1.get(0),m2.get(0));
         mr.add(m);
-        arest = multiplyMonomes(m2,m,-1);
-        while(arest.get(0).pow>=m2.get(0).pow){
-            
+        if(p2.checkZero() == false){
+            JOptionPane.showMessageDialog(null,"Division by 0");
+            throw new RuntimeException("Division by 0");
+        }
+        if(m1.get(0).pow>=m2.get(0).pow)
+        {
+            r=p1;
+            d=p2;
+        }
+        else{
+            r=p2;
+            d=p1;
+        }
+        Monome tt;
+        while(r.checkZero() && r.getMonomes().get(0).pow >= d.getMonomes().get(0).pow){
+            m0 = new ArrayList<Monome>();
+            pt= r.getMonomes().get(0).pow-d.getMonomes().get(0).pow;
+            ct =  r.getMonomes().get(0).coef/d.getMonomes().get(0).coef;
+            tt = new Monome(ct,pt,'-');
+            t = new Polynome(m0);
+            t.monomes.add(tt);
+            q= add(q,t);
+            mul = Multiply(t,d);
+            r = sub(r,mul);
+            r.deleteZero();
+            d.deleteZero();
+        }
+        if(r.checkZero()!=false){
+            JOptionPane.showMessageDialog(null,"Remainder: "+printP(r));
         }
 
 
 
-
-        Polynome result = new Polynome(mr);
-        return Compress(result);
+        return q;
 
     }
 
